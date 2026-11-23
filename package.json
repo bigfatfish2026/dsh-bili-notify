@@ -11,6 +11,9 @@
     "./package.json": "./package.json"
   },
   "icon": "./icon.png",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
   "license": "MIT",
   "packageManager": "pnpm@11.7.0",
   "files": [
