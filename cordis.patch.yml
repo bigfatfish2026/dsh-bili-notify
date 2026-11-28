@@ -9,5 +9,6 @@
         cookieFile: ~/.dsh/credentials/bili-notify.env
         # 单请求超时（毫秒）
         requestTimeoutMs: 30000
+        timeoutMs: 30000
         # 单次 feed 调用最多返回几条
         maxFeedRows: 50
