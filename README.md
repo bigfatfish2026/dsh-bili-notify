@@ -38,17 +38,23 @@ Passing the whole `a=b; c=d` string works — the client parses out `SESSDATA` a
 | Key | Default | Meaning |
 |---|---|---|
 | `cookieEnv` | `BILIBILI_SESSDATA` | Environment variable holding the cookie |
-| `cookie` | — | Literal cookie string, overrides `cookieEnv` |
+| `cookie` | — | Literal cookie string, highest priority |
+| `cookieFile` | `~/.dsh/credentials/bili-notify.env` | KEY=VALUE credentials file read after `cookieEnv` |
+| `userAgent` | `DEFAULT_USER_AGENT` in `lib/api.js` | UA sent with every request |
 | `requestTimeoutMs` | `30000` | Per-request timeout |
 | `timeoutMs` | `30000` | Cooperative tool-call budget |
 | `maxFeedRows` | `50` | Ceiling on rows returned by one feed call |
 
-This plugin only reads. It never uploads, never stores videos, and never touches direct messages.
+Cookie sources are tried in this order: `cookie`, `cookieEnv`, `cookieFile`, then the
+Firefox profile's live jar (fallback only). An input without SESSDATA counts as anonymous.
+
+Reads by default. One explicit write tool (`bili_comment_reply`) posts a comment, and only
+when the human asked for it. It never uploads or stores videos and never touches direct messages.
 
 ## 凭据
 
 放在 `~/.dsh/credentials/bili-notify.env`（目录 0700、文件 0600，KEY=VALUE），只此一份。
 本插件用的键：`BILIBILI_SESSDATA`。
 
-插件配置里只写 `credentialFile` 指过去，仓库和 patch 都不留明文。
+插件配置里只写 `cookieFile` 指过去，仓库和 patch 都不留明文。
 老的两行格式与纯文本令牌仍然兼容，配置指向的文件失效时回退到上面这份。
