@@ -39,6 +39,8 @@ BILIBILI_SESSDATA=<sessdata>; bili_jct=<csrf>
 |---|---|---|
 | `cookieEnv` | `BILIBILI_SESSDATA` | 存 cookie 的环境变量名 |
 | `cookie` | — | 直接给 cookie 字符串，优先于 `cookieEnv` |
+| `cookieFile` | `~/.dsh/credentials/bili-notify.env` | 在 `cookieEnv` 之后读取的 KEY=VALUE 凭据文件 |
+| `userAgent` | `lib/api.js` 里的 `DEFAULT_USER_AGENT` | 每个请求带上的 UA |
 | `requestTimeoutMs` | `30000` | 单请求超时 |
 | `timeoutMs` | `30000` | 工具调用预算 |
 | `maxFeedRows` | `50` | 单次 feed 最多返回几条 |
