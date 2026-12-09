@@ -20,6 +20,10 @@
     "type": "git",
     "url": "git+https://github.com/bigfatfish2026/dsh-bili-notify.git"
   },
+  "homepage": "https://github.com/bigfatfish2026/dsh-bili-notify#readme",
+  "bugs": {
+    "url": "https://github.com/bigfatfish2026/dsh-bili-notify/issues"
+  },
   "packageManager": "pnpm@11.7.0",
   "files": [
     "lib",
